@@ -1365,7 +1365,7 @@ main {
   margin-bottom: 0.15rem;
 }
 
-.email-box {
+.url-box {
   padding: 0.85rem 1rem;
   border-radius: var(--radius-md);
   background: var(--bg-card);
@@ -1379,15 +1379,6 @@ main {
   flex-wrap: wrap;
   gap: 0.7rem;
   margin-top: auto;
-}
-
-.copy-toast {
-  display: inline-flex;
-  align-items: center;
-  font-size: 0.86rem;
-  font-weight: 600;
-  color: #5E6045;
-  min-height: 1.4em;
 }
 
 /* ==========================================================================

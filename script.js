@@ -8,7 +8,6 @@
    4. 照片／影片愛心計數器與 localStorage 持久化（cats.html, daily.html）
    5. 照片／影片訪客即時留言板與 localStorage 持久化（cats.html, daily.html）
    6. 本地影片尚未放置時的友善提示（daily.html）
-   7. 一鍵複製 Email 與回饋提示（contact.html）
    ========================================================================== */
 
 (() => {
@@ -336,55 +335,11 @@
     });
   }
 
-  /* 7. 一鍵複製 Email（contact.html） */
-  function initCopyEmail() {
-    const copyBtn = document.getElementById('copy-email-btn');
-    const toast = document.getElementById('copy-email-toast');
-    if (!copyBtn) return;
-
-    const email = copyBtn.dataset.email || '';
-
-    async function copyText(value) {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(value);
-        return true;
-      }
-      const helper = document.createElement('textarea');
-      helper.value = value;
-      helper.setAttribute('readonly', '');
-      helper.style.position = 'fixed';
-      helper.style.opacity = '0';
-      document.body.appendChild(helper);
-      helper.select();
-      const ok = document.execCommand('copy');
-      document.body.removeChild(helper);
-      return ok;
-    }
-
-    copyBtn.addEventListener('click', async () => {
-      try {
-        await copyText(email);
-        const originalText = copyBtn.dataset.originalLabel || copyBtn.textContent;
-        copyBtn.dataset.originalLabel = originalText;
-        copyBtn.textContent = '已複製！';
-        if (toast) toast.textContent = `已複製信箱：${email}`;
-
-        window.setTimeout(() => {
-          copyBtn.textContent = originalText;
-          if (toast) toast.textContent = '';
-        }, 2600);
-      } catch {
-        if (toast) toast.textContent = '瀏覽器未允許自動複製，請手動選取上方信箱喔！';
-      }
-    });
-  }
-
   document.addEventListener('DOMContentLoaded', () => {
     initMobileNav();
     initGalleryFilters();
     initLightbox();
     initMediaInteractions();
     initVideoFallbacks();
-    initCopyEmail();
   });
 })();
